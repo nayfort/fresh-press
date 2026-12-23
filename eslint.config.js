@@ -1,3 +1,4 @@
+import tseslint from 'typescript-eslint';
 import js from '@eslint/js';
 import globals from 'globals';
 import react from 'eslint-plugin-react';
@@ -7,7 +8,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 export default [
   { ignores: ['dist', 'data', 'test-results', 'playwright-report'] },
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['**/*.{js,jsx,ts,tsx}'],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -36,7 +37,18 @@ export default [
     },
   },
   {
-    files: ['server/**/*.js', '*config.js', 'tests/**/*.js'],
+    files: ['server/**/*.ts', '*config.js', 'tests/**/*.js'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    languageOptions: { parser: tseslint.parser },
+    plugins: { '@typescript-eslint': tseslint.plugin },
+    rules: {
+      'no-undef': 'off',
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': 'error',
+      'react/prop-types': 'off',
+    },
   },
 ];
