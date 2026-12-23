@@ -17,7 +17,7 @@ import {
   FullHeart,
 } from '../../../assets/imgs/svg/index.js';
 import './styles.css';
-const viewNames = {
+const viewNames: Record<string, string> = {
   front: 'Вид спереду',
   back: 'Вид ззаду',
   left_sleeve: 'Вид зліва',
@@ -52,8 +52,8 @@ export default function ProductDetail() {
     );
   const isFavorite = favorites.some((item) => item.id === product.id);
   const apparel = product.type === 'apparel';
-  async function uploadImage(event) {
-    const file = event.target.files[0];
+  async function uploadImage(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
     setError('');
@@ -79,7 +79,9 @@ export default function ProductDetail() {
         [view]: image,
       }));
     } catch (error) {
-      setError(error.message);
+      setError(
+        error instanceof Error ? error.message : 'Не вдалося виконати запит.',
+      );
     } finally {
       setBusy(false);
     }

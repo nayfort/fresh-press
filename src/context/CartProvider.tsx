@@ -3,12 +3,12 @@ import { CartContext } from './CartContext.js';
 import { useStorage } from '../lib/useStorage.js';
 import { cartKey, normalizeCart } from '../lib/cart.js';
 
-export const CartProvider = ({ children }) => {
+export const CartProvider = ({ children }: React.PropsWithChildren) => {
   const [savedItems, setCartItems] = useStorage<
     import('../../shared/types.js').CartItem[]
   >('freshpress.cart.v2', []);
   const cartItems = normalizeCart(savedItems);
-  const addToCart = (product) => {
+  const addToCart = (product: import('../../shared/types.js').Variant) => {
     const key = cartKey(product);
     setCartItems((saved) => {
       const items = normalizeCart(saved);
@@ -21,11 +21,11 @@ export const CartProvider = ({ children }) => {
       return [...items, { ...product, key, quantity: 1 }];
     });
   };
-  const removeFromCart = (key) =>
+  const removeFromCart = (key: string) =>
     setCartItems((items) =>
       normalizeCart(items).filter((item) => item.key !== key),
     );
-  const updateQuantity = (key, quantity) => {
+  const updateQuantity = (key: string, quantity: string | number) => {
     const value = Number(quantity);
     if (!Number.isInteger(value) || value < 1 || value > 99) return;
     setCartItems((items) =>

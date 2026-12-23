@@ -11,7 +11,7 @@ export default function RecoveryPage() {
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  async function submit(event) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
     const data = Object.fromEntries(new FormData(event.currentTarget));
@@ -28,7 +28,9 @@ export default function RecoveryPage() {
       setUser(result.user);
       setCode(result.recoveryCode);
     } catch (error) {
-      setError(error.message);
+      setError(
+        error instanceof Error ? error.message : 'Не вдалося виконати запит.',
+      );
     } finally {
       setBusy(false);
     }

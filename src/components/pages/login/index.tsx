@@ -17,7 +17,7 @@ export default function LoginPage() {
       </main>
     );
   if (user) return <Navigate to="/account" replace />;
-  async function submit(event) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError('');
@@ -30,7 +30,9 @@ export default function LoginPage() {
       setUser(result.user);
       navigate('/account');
     } catch (error) {
-      setError(error.message);
+      setError(
+        error instanceof Error ? error.message : 'Не вдалося виконати запит.',
+      );
     } finally {
       setBusy(false);
     }

@@ -34,7 +34,7 @@ export const productsData = catalog.map((product, index) => ({
   img: catalogImages[index],
 }));
 
-export const productImages = {
+export const productImages: Record<number, Record<string, string>> = {
   1: { front: tshirtFront, back: tshirtBack },
   2: {
     front: hoodieFront,

@@ -46,7 +46,7 @@ export default function AccPage() {
       </main>
     );
   if (!user) return <Navigate to="/login" replace />;
-  async function save(event) {
+  async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
     setMessage('');
@@ -64,10 +64,14 @@ export default function AccPage() {
       });
       setUser(result.user);
       setMessage('Зміни збережено.');
-      for (const name of ['currentPassword', 'password', 'confirmPassword'])
-        form.elements[name].value = '';
+      for (const name of ['currentPassword', 'password', 'confirmPassword']) {
+        const field = form.elements.namedItem(name);
+        if (field instanceof HTMLInputElement) field.value = '';
+      }
     } catch (error) {
-      setError(error.message);
+      setError(
+        error instanceof Error ? error.message : 'Не вдалося виконати запит.',
+      );
     } finally {
       setBusy(false);
     }
@@ -82,7 +86,9 @@ export default function AccPage() {
       setUser(null);
       navigate('/login');
     } catch (error) {
-      setError(error.message);
+      setError(
+        error instanceof Error ? error.message : 'Не вдалося виконати запит.',
+      );
     } finally {
       setBusy(false);
     }

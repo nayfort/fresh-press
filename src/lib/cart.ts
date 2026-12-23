@@ -11,7 +11,9 @@ export function cartKey(product: import('../../shared/types.js').Variant) {
   ]);
 }
 
-export function normalizeCart(items) {
+export function normalizeCart(
+  items: unknown,
+): import('../../shared/types.js').CartItem[] {
   if (!Array.isArray(items)) return [];
   return items.flatMap((item) => {
     const product = productsData.find((product) => product.id === item?.id);

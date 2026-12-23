@@ -5,21 +5,27 @@ import { Link } from 'react-router-dom';
 import './styles.css';
 import { Search, Check } from '../../assets/imgs/svg/index.js';
 import { productsData } from '../../staticData/productData.js';
-const Content = ({ clickCounts, setClickCounts }) => {
+const Content = ({
+  clickCounts,
+  setClickCounts,
+}: {
+  clickCounts: Record<number, number>;
+  setClickCounts: React.Dispatch<React.SetStateAction<Record<number, number>>>;
+}) => {
   const { t, productCount } = usePreferences();
   const conditions = ['Новинки', 'Одяг', 'Аксесуари', 'За рейтингом'];
   const [selectedCondition, setSelectedCondition] = useState(conditions[0]);
   const [searchTerm, setSearchTerm] = useState('');
-  const handleConditionClick = (condition) => {
+  const handleConditionClick = (condition: string) => {
     setSelectedCondition(condition);
   };
-  const handleProductClick = (productId) => {
+  const handleProductClick = (productId: number) => {
     setClickCounts((prevCounts) => ({
       ...prevCounts,
       [productId]: (prevCounts[productId] || 0) + 1,
     }));
   };
-  const handleSearchChange = (event) => {
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value.toLowerCase());
   };
   const filteredProducts = productsData

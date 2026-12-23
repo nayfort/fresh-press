@@ -52,14 +52,21 @@ if (existsSync(join(root, 'dist/index.html'))) {
     res.sendFile(join(root, 'dist/index.html')),
   );
 }
-app.use((error, req, res, next) => {
-  if (res.headersSent) return next(error);
-  if (error instanceof multer.MulterError)
-    return fail(res, 'Оберіть один файл до 8 МБ.');
-  if (error.type === 'entity.parse.failed')
-    return fail(res, 'Некоректні дані запиту.');
-  console.error(error.message);
-  fail(res, 'Не вдалося виконати запит. Спробуйте ще раз.', 500);
-});
+app.use(
+  (
+    error: Error & { type?: string },
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction,
+  ) => {
+    if (res.headersSent) return next(error);
+    if (error instanceof multer.MulterError)
+      return fail(res, 'Оберіть один файл до 8 МБ.');
+    if (error.type === 'entity.parse.failed')
+      return fail(res, 'Некоректні дані запиту.');
+    console.error(error.message);
+    fail(res, 'Не вдалося виконати запит. Спробуйте ще раз.', 500);
+  },
+);
 
 export default app;

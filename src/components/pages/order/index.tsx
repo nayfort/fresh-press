@@ -31,7 +31,7 @@ export default function OrderPage() {
         </div>
       </main>
     );
-  async function submit(event) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
     setBusy(true);
@@ -49,7 +49,9 @@ export default function OrderPage() {
       clearCart();
       navigate(`/orders/${result.order.id}`);
     } catch (error) {
-      setError(error.message);
+      setError(
+        error instanceof Error ? error.message : 'Не вдалося виконати запит.',
+      );
     } finally {
       setBusy(false);
     }

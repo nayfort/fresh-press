@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { AuthContext } from './AuthContext.js';
 import { api } from '../lib/api.js';
 
-export default function AuthProvider({ children }) {
+export default function AuthProvider({ children }: React.PropsWithChildren) {
   const [user, setUser] = useState<
     import('../../shared/types.js').Customer | null
   >(null);

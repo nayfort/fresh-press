@@ -18,7 +18,12 @@ export default function OrderConfirmation() {
         if (active) setOrder(result.order);
       })
       .catch((error) => {
-        if (active) setError(error.message);
+        if (active)
+          setError(
+            error instanceof Error
+              ? error.message
+              : 'Не вдалося виконати запит.',
+          );
       });
     return () => {
       active = false;

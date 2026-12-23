@@ -3,16 +3,22 @@ import PropTypes from 'prop-types';
 import { PreferencesContext } from './PreferencesContext.js';
 import { translate, productCount } from '../i18n/translate.js';
 
-function savedPreference(key, options, fallback) {
+function savedPreference<T extends string | null>(
+  key: string,
+  options: string[],
+  fallback: T,
+): string | T {
   try {
     const saved = localStorage.getItem(key);
-    return options.includes(saved) ? saved : fallback;
+    return saved && options.includes(saved) ? saved : fallback;
   } catch {
     return fallback;
   }
 }
 
-export default function PreferencesProvider({ children }) {
+export default function PreferencesProvider({
+  children,
+}: React.PropsWithChildren) {
   const [locale, setLocale] = useState(() =>
     savedPreference('freshpress.language', ['uk', 'en'], 'uk'),
   );
@@ -59,8 +65,8 @@ export default function PreferencesProvider({ children }) {
       theme,
       toggleTheme: () =>
         setPreferredTheme(theme === 'light' ? 'dark' : 'light'),
-      t: (source) => translate(locale, source),
-      productCount: (count) => productCount(locale, count),
+      t: (source: string) => translate(locale, source),
+      productCount: (count: number) => productCount(locale, count),
       dateLocale: locale === 'uk' ? 'uk-UA' : 'en-GB',
     }),
     [locale, theme],

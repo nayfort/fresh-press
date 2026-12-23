@@ -17,7 +17,11 @@ const Heart = () => (
   </svg>
 );
 
-export const FullHeart = ({ onClick }) => (
+export const FullHeart = ({
+  onClick,
+}: {
+  onClick?: React.MouseEventHandler<SVGSVGElement>;
+}) => (
   <svg
     onClick={onClick}
     width="36"

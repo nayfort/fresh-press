@@ -25,7 +25,10 @@ import { FavoriteProvider } from './context/FavoriteProvider';
 import { CartProvider } from './context/CartProvider';
 function App() {
   const { t } = usePreferences();
-  const [clickCounts, setClickCounts] = useStorage('freshpress.views', {});
+  const [clickCounts, setClickCounts] = useStorage<Record<number, number>>(
+    'freshpress.views',
+    {},
+  );
   return (
     <AuthProvider>
       <CartProvider>

@@ -1,7 +1,7 @@
 import { usePreferences } from '../../context/PreferencesContext.js';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-export default function RecoveryCode({ code }) {
+export default function RecoveryCode({ code }: { code: string }) {
   const { t } = usePreferences();
   return (
     <section className="form-card recovery-card">

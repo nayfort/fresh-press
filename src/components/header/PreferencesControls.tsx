@@ -15,8 +15,9 @@ export default function PreferencesControls() {
   useEffect(() => {
     if (!open) return;
     menu.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
-    const dismiss = (event) => {
-      if (!container.current?.contains(event.target)) setOpen(false);
+    const dismiss = (event: PointerEvent) => {
+      if (!container.current?.contains(event.target as Node | null))
+        setOpen(false);
     };
     document.addEventListener('pointerdown', dismiss);
     return () => document.removeEventListener('pointerdown', dismiss);
@@ -26,7 +27,7 @@ export default function PreferencesControls() {
     setOpen(false);
     trigger.current?.focus();
   }
-  function handleKeys(event) {
+  function handleKeys(event: React.KeyboardEvent) {
     if (!menu.current) return;
     const options = [
       ...menu.current.querySelectorAll<HTMLElement>('[role="menuitemradio"]'),
